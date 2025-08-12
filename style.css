@@ -1,0 +1,177 @@
+/* ========= General Page Styles ========= */
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* Cool-tone gradient */
+    color: #fff;
+    animation: fadeInPage 0.6s ease-in;
+    text-align: center;
+    min-height: 100vh;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ========= Headings ========= */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+/* ========= Buttons & Links ========= */
+a, button {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #4facfe; /* Light blue */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+a:hover, button:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+a[href*="add_student"] {
+    margin-bottom: 15px;
+}
+
+/* Edit Button */
+td a[href*="/edit/"], td a[href*="edit_student"] {
+    background: #ffb347; /* Soft orange */
+}
+td a[href*="/edit/"]:hover, td a[href*="edit_student"]:hover {
+    background: #ff9800;
+}
+
+/* Delete Button */
+td a[href*="/delete/"], td a[href*="delete_student"] {
+    background: #ff4b5c; /* Coral red */
+}
+td a[href*="/delete/"]:hover, td a[href*="delete_student"]:hover {
+    background: #e63e4d;
+}
+
+/* ========= Table Styles ========= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(250, 250, 255, 0.9) ;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    animation: fadeInTable 0.5s ease-out;
+}
+@keyframes fadeInTable {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    color: #333;
+}
+
+th {
+    background: #6a11cb; /* Matches gradient start */
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f4f8;
+}
+
+tr:hover {
+    background-color: #e0e7ff;
+    transition: background-color 0.3s ease;
+}
+
+/* ========= Form Styles ========= */
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(6px);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: fadeInForm 0.5s ease-out;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes fadeInForm {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #222;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    transition: all 0.3s;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    border-color:  #4facfe;
+    box-shadow: 0 0 6px rgba(79, 172, 254, 0.6) ;
+    outline: none;
+}
+/* ========= Button spacing for edit form ========= */
+form .button-group {
+    margin-top: 20px;
+    
+}
+
+form .button-group a,
+form .button-group button {
+    margin: 10px; /* space between buttons */
+}
+
+/* ========= Animations ========= */
+.fade-out {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease-out;
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* ========= Empty State Message ========= */
+p {
+    text-align: center;
+    font-size: 1.2em;
+    color: #f0f0f0;
+    margin-top: 20px;
+}

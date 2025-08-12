@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .welcome-section {
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+            animation: fadeInPage 1s ease-in;
+        }
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .welcome-section p {
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+        .tagline {
+            font-style: italic;
+            opacity: 0.9;
+        }
+        hr {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            margin: 20px auto;
+            width: 80%;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+     <div class="welcome-section">
+        <h1>Welcome to the Student Registration Portal</h1>
+        <p>Effortlessly manage student records with our easy-to-use platform.</p>
+        <p>Register new students in just a few clicks.</p> 
+        <p>Edit and track student details with just a few clicks.</p>
+        <p>Experience a smooth, fast, and reliable registration process.</p>
+        <p class="tagline">"Empowering Education through Technology"</p>
+        <hr>
+        <a href="{{ url_for('add_student') }}">Add New Student</a>
+    </div>
+  
+    <br><br>
+
+     <h2>Registered Students</h2>
+
+    {% if students %}
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.course }}</td>
+            <td>
+                <a href="{{ url_for('edit_student', id=student.id) }}">Edit</a> |
+                <a href="{{ url_for('delete_student', id=student.id) }}" onclick="return confirmDelete(event)">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No students registered yet.</p>
+    {% endif %}
+
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+ 
+</body>
+</html>
